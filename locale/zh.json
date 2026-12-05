@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "天大算力平台",
+    "description": "天大人工智能学院算力服务平台（tjusai.xzinfra.com）每日自动签到、额度刷新处理、设置页与输入框上方的状态条，以及 tjusai_status / tjusai_checkin 两个模型工具。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TJUSAI compute platform",
+    "description": "Daily auto check-in for the Tianjin University AI School compute platform (tjusai.xzinfra.com), quota-refresh handling, a status panel in Settings and above the composer, and the agent tools tjusai_status / tjusai_checkin.",
+    "detail": "docs/DETAIL.md"
+  }
+}

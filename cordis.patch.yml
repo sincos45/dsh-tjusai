@@ -1,0 +1,15 @@
+# TJUSAI companion bundle.
+#
+# One row only. The model route (`llm-pi-ai` -> provider `tju`) is NOT shipped
+# here on purpose: a bundle patch that targets `llm-pi-ai` would replace every
+# provider in that config. Add the provider through Settings -> Models, or merge
+# the snippet from docs/DETAIL.md into your own cordis.patch.yml instead.
+- insert:
+    - id: tjusai
+      name: 'dsh-tjusai'
+      config:
+        baseURL: https://tjusai.xzinfra.com
+        autoCheckin: true
+        trigger: startup
+        checkinAt: '08:30'
+        autoConsume: true
