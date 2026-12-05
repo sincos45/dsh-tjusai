@@ -103,6 +103,9 @@ window.__ModuleLoader__.load({
       return dicts[activeDict][key] ?? dicts.zh[key] ?? key
     }
 
+    /** 北洋蓝 — 天津大学标准色 C100 M70 Y0 K0 / PANTONE 2955 C / #00468C */
+    const PEIYANG_BLUE = '#00468C'
+
     const styles = {
       card: {
         background: 'var(--dsw-alias-bg-layer-1)',
@@ -217,8 +220,9 @@ window.__ModuleLoader__.load({
         justifyContent: 'space-between',
         gap: 12,
       },
-      detailLabel: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12 },
-      detailValue: { color: 'var(--dsw-alias-label-primary)', fontSize: 12, fontWeight: 500, textAlign: 'right' },
+      detailLabel: { color: '#6b7280', fontSize: 12 },
+      detailValue: { color: '#1f2329', fontSize: 12, fontWeight: 500, textAlign: 'right' },
+      brandLabel: { color: PEIYANG_BLUE, fontWeight: 700, letterSpacing: '0.2px' },
     }
 
     async function request(path, body) {
@@ -675,25 +679,25 @@ window.__ModuleLoader__.load({
                     width: 300,
                     boxSizing: 'border-box',
                     zIndex: 2147483000,
-                    background: 'var(--dsw-alias-bg-overlay)',
-                    border: '1px solid var(--dsw-alias-border-l1)',
+                    background: '#ffffff',
+                    border: '1px solid #e5e7eb',
                     borderRadius: 12,
-                    boxShadow: '0 8px 28px rgba(0, 0, 0, 0.18)',
+                    boxShadow: '0 10px 30px rgba(15, 23, 42, 0.16)',
                     padding: '12px 14px',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 7,
                     fontSize: 12,
-                    color: 'var(--dsw-alias-label-primary)',
+                    color: '#1f2329',
                   },
                 },
                 h(
                   'div',
                   { style: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 2 } },
-                  h('span', { style: { fontWeight: 600, fontSize: 13 } }, '天大算力平台'),
+                  h('span', { style: { fontWeight: 700, fontSize: 13, color: PEIYANG_BLUE } }, 'TJU平台用量'),
                   h(
                     'span',
-                    { style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' } },
+                    { style: { fontSize: 11, color: '#6b7280' } },
                     state.email ? maskEmail(state.email) : '',
                   ),
                 ),
@@ -759,9 +763,9 @@ window.__ModuleLoader__.load({
                           type: 'button',
                           style: {
                             ...styles.stripButton,
-                            background: 'transparent',
-                            color: 'var(--dsw-alias-label-primary)',
-                            borderColor: 'var(--dsw-alias-border-l2)',
+                            background: '#ffffff',
+                            color: '#1f2329',
+                            borderColor: '#d0d5dd',
                           },
                           disabled: busy,
                           onClick: reload,
@@ -771,7 +775,7 @@ window.__ModuleLoader__.load({
                     : null,
                   h(
                     'span',
-                    { style: { marginLeft: 'auto', fontSize: 11, color: 'var(--dsw-alias-label-secondary)', alignSelf: 'center' } },
+                    { style: { marginLeft: 'auto', fontSize: 11, color: '#6b7280', alignSelf: 'center' } },
                     '设置 → 天大算力 可改配置',
                   ),
                 ),
@@ -792,7 +796,7 @@ window.__ModuleLoader__.load({
             title: '天大算力平台：点击查看余额、签到与额度明细',
             style: styles.trigger,
           },
-          h('span', { style: styles.stripStrong }, '天大算力'),
+          h('span', { style: styles.brandLabel }, 'TJU平台用量'),
           h('span', null, summary),
           h('span', { style: styles.caret }, open ? '▾' : '▴'),
         ),
