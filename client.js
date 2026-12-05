@@ -353,6 +353,7 @@ window.__ModuleLoader__.load({
       const [checkinAt, setCheckinAt] = useState('08:30')
       const [busy, setBusy] = useState('')
       const [notice, setNotice] = useState(null)
+      const [confirmingLogout, setConfirmingLogout] = useState(false)
 
       useEffect(() => {
         if (state.email && !email) setEmail(state.email)
@@ -392,8 +393,22 @@ window.__ModuleLoader__.load({
           return { ok: true, message: result.message || t('saved') }
         })
 
-      const saveSettings = (patch) =>
-        run('settings', async () => {
+      const logout = () => {
+        if (!confirmingLogout) {
+          setConfirmingLogout(true)
+          setTimeout(() => setConfirmingLogout(false), 4000)
+          return
+        }
+        setConfirmingLogout(false)
+        run('logout', async () => {
+          const result = await request('/logout', {})
+          if (result.ok === false) return result
+          setPassword('')
+          return { ok: true, message: '已退出登录，凭据已从本机清除' }
+        })
+      }
+
+      const saveSettings = (patch) =>        run('settings', async () => {
           const result = await request('/settings', patch)
           if (result.ok !== false) setNotice({ kind: 'ok', text: t('saved') })
           return result
@@ -504,6 +519,24 @@ window.__ModuleLoader__.load({
               },
               busy === 'account' ? '…' : t('saveAccount'),
             ),
+            configured
+              ? h(
+                  'button',
+                  {
+                    type: 'button',
+                    style: {
+                      ...styles.button,
+                      color: confirmingLogout ? '#ffffff' : 'var(--dsw-alias-state-error-primary)',
+                      background: confirmingLogout ? 'var(--dsw-alias-state-error-primary)' : undefined,
+                      borderColor: 'var(--dsw-alias-state-error-primary)',
+                      ...(busy ? styles.buttonDisabled : {}),
+                    },
+                    disabled: Boolean(busy),
+                    onClick: logout,
+                  },
+                  busy === 'logout' ? '…' : confirmingLogout ? '确认退出？' : '退出登录',
+                )
+              : null,
             h('span', { style: styles.note }, '凭据保存在本机 DSH 凭据库（TJUSAI_EMAIL / TJUSAI_PASSWORD）。'),
           ),
         ),

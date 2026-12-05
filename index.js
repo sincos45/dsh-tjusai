@@ -92,6 +92,23 @@ export function apply(ctx, rawConfig) {
     if (password) await store.set(PASSWORD_REF, password)
   }
 
+  async function clearAccount() {
+    const store = credentials()
+    if (!store) throw new Error('credential store is unavailable')
+    try {
+      await store.unset(EMAIL_REF)
+    } catch {}
+    try {
+      await store.unset(PASSWORD_REF)
+    } catch {}
+    state.token = null
+    state.tokenExpiresAt = 0
+    state.lastLive = null
+    state.lastRunAt = null
+    state.doneDate = null
+    return snapshot()
+  }
+
   async function login() {
     const account = await readAccount()
     if (!account.email || !account.password) {
@@ -516,6 +533,10 @@ export function apply(ctx, rawConfig) {
           const body = await readBody(req)
           const settings = await saveSettings(body)
           sendJson(res, 200, { ok: true, settings })
+          return
+        }
+        if (req.method === 'POST' && route === '/logout') {
+          sendJson(res, 200, await clearAccount())
           return
         }
         sendJson(res, 404, { ok: false, error: 'not found' })

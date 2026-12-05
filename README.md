@@ -76,6 +76,7 @@ bundle patch 里的默认值：
 | GET | `/models` | 已注册的 LLM provider 与 `tju` 的模型列表 |
 | POST | `/checkin` | 立即签到（幂等） |
 | POST | `/account` | 保存邮箱/密码到凭据库 |
+| POST | `/logout` | 退出登录：清除 `TJUSAI_EMAIL` / `TJUSAI_PASSWORD` 并重置 token |
 | POST | `/settings` | 保存 `autoCheckin` / `trigger` / `checkinAt` / `autoConsume` |
 
 ## 已知限制
