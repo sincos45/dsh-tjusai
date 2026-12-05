@@ -10,13 +10,17 @@
 
 ## 截图
 
-正常状态（点底栏那一行展开）：
+正常状态（点底栏那一行展开明细）：
 
 ![面板](docs/screenshots/panel.png)
 
 未登录状态（刚装上，或点了「退出登录」）：
 
 ![未登录](docs/screenshots/signed-out.png)
+
+设置页（设置 → 天大算力）：
+
+![设置页](docs/screenshots/settings.png)
 
 ---
 
