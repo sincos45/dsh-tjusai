@@ -6,6 +6,10 @@
 
 ![面板](docs/screenshots/panel.png)
 
+未登录时（刚装上，或点了「退出登录」）：底栏只显示 `TJU平台用量 未登录`，点开是配置引导。
+
+![未登录](docs/screenshots/signed-out.png)
+
 ## 功能
 
 - **自动签到**，两种时机
