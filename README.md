@@ -46,7 +46,13 @@ dsh plugin --profile <profile> add /path/to/dsh-tjusai
 
 或在 DeepSeek Harness 的 **Plugins** 页面用 **Add plugin** 选择本目录。
 
-### B. 从 npm（发布后）
+### B. 预构建 tgz（Release 附件，无需 npm）
+
+```bash
+dsh plugin --profile <profile> add https://github.com/sincos45/dsh-tjusai/releases/download/v1.0.3/dsh-tjusai-1.0.3.tgz
+```
+
+### C. 从 npm（发布后）
 
 ```bash
 dsh plugin --profile <profile> add dsh-tjusai
