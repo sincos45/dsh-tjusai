@@ -4,6 +4,14 @@
   "description": "TJUSAI (天津大学人工智能学院算力服务平台) companion for DeepSeek Harness: daily check-in, quota-refresh handling, subscription panel and a per-session model badge.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sincos45/dsh-tjusai.git"
+  },
+  "homepage": "https://github.com/sincos45/dsh-tjusai#readme",
+  "bugs": {
+    "url": "https://github.com/sincos45/dsh-tjusai/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
