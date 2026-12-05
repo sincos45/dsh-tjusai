@@ -604,7 +604,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function StatusStrip() {
+    function StatusStrip(props) {
       const [state, setState] = useState({ loading: true })
       const [busy, setBusy] = useState(false)
       const [open, setOpen] = useState(false)
@@ -630,6 +630,28 @@ window.__ModuleLoader__.load({
           clearInterval(timer)
         }
       }, [])
+
+      // 一轮对话结束后刷新一次 —— 信号来自会话本身，不靠定时轮询：
+      //   chat.order.length 增加 = 会话推进了（新消息/新步骤）
+      //   input.phase === 'plain' = 输入区空闲，即这一轮已经结束
+      const chatSnapshot = typeof props.useChat === 'function' ? props.useChat((value) => value) : null
+      const inputSnapshot = typeof props.useInput === 'function' ? props.useInput((value) => value) : null
+      const nodeCount = chatSnapshot && Array.isArray(chatSnapshot.order) ? chatSnapshot.order.length : 0
+      const inputPhase = inputSnapshot ? String(inputSnapshot.phase || '') : ''
+      const lastSyncRef = useRef({ count: -1, at: 0 })
+
+      useEffect(() => {
+        if (!state.configured) return undefined
+        if (inputPhase && inputPhase !== 'plain') return undefined
+        if (nodeCount === lastSyncRef.current.count) return undefined
+        const timer = setTimeout(() => {
+          const current = Date.now()
+          if (current - lastSyncRef.current.at < 3000) return
+          lastSyncRef.current = { count: nodeCount, at: current }
+          reload()
+        }, 1200)
+        return () => clearTimeout(timer)
+      }, [nodeCount, inputPhase, state.configured, reload])
 
       // Dismiss the details on an outside click or Escape.
       useEffect(() => {
