@@ -646,9 +646,14 @@ window.__ModuleLoader__.load({
 
       // One line only: balance plus the single most useful quota number.
       let summary
-      if (!configured) summary = t('notConfigured')
-      else if (!live) summary = state.error || t('signInFailed')
-      else {
+      let summaryTone = null
+      if (!configured) {
+        summary = '未登录'
+        summaryTone = { color: 'var(--dsw-alias-state-warn-primary)' }
+      } else if (!live) {
+        summary = '连接失败'
+        summaryTone = { color: 'var(--dsw-alias-state-error-primary)' }
+      } else {
         const bits = [moneyCompact(live.balance)]
         if (sub && sub.monthlyLimit !== null) bits.push('本月 ' + moneyCompact(sub.monthlyUsage) + '/' + moneyCompact(sub.monthlyLimit))
         else bits.push('额度 ' + live.available + '/' + (live.maxAvailable === null ? '—' : live.maxAvailable))
@@ -702,7 +707,21 @@ window.__ModuleLoader__.load({
                   ),
                 ),
                 !configured
-                  ? h('div', { style: { color: 'var(--dsw-alias-state-warn-primary)' } }, t('notConfigured'))
+                  ? h(
+                      'div',
+                      { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+                      h('div', { style: { color: '#b45309', fontWeight: 600, fontSize: 12 } }, '还没配置账号'),
+                      h(
+                        'div',
+                        { style: { color: '#6b7280', lineHeight: 1.7 } },
+                        '打开 设置 → 天大算力，填邮箱和密码，点「保存并登录」。',
+                      ),
+                      h(
+                        'div',
+                        { style: { color: '#6b7280', lineHeight: 1.7 } },
+                        '插件用这份凭据自动签到；凭据只存在本机 DSH 凭据库，不会上传。',
+                      ),
+                    )
                   : null,
                 live
                   ? detailRow(t('balance'), money(live.balance))
@@ -756,23 +775,21 @@ window.__ModuleLoader__.load({
                         busy ? '…' : t('checkin'),
                       )
                     : null,
-                  configured
-                    ? h(
-                        'button',
-                        {
-                          type: 'button',
-                          style: {
-                            ...styles.stripButton,
-                            background: '#ffffff',
-                            color: '#1f2329',
-                            borderColor: '#d0d5dd',
-                          },
-                          disabled: busy,
-                          onClick: reload,
-                        },
-                        t('refresh'),
-                      )
-                    : null,
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      style: {
+                        ...styles.stripButton,
+                        background: '#ffffff',
+                        color: '#1f2329',
+                        borderColor: '#d0d5dd',
+                      },
+                      disabled: busy,
+                      onClick: reload,
+                    },
+                    t('refresh'),
+                  ),
                   h(
                     'span',
                     { style: { marginLeft: 'auto', fontSize: 11, color: '#6b7280', alignSelf: 'center' } },
@@ -797,7 +814,7 @@ window.__ModuleLoader__.load({
             style: styles.trigger,
           },
           h('span', { style: styles.brandLabel }, 'TJU平台用量'),
-          h('span', null, summary),
+          h('span', summaryTone ? summaryTone : null, summary),
           h('span', { style: styles.caret }, open ? '▾' : '▴'),
         ),
         panel,

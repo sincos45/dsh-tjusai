@@ -1,6 +1,6 @@
 {
   "name": "dsh-tjusai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "TJUSAI (天津大学人工智能学院算力服务平台) companion for DeepSeek Harness: daily check-in, quota-refresh handling, subscription panel and a per-session model badge.",
   "type": "module",
   "license": "MIT",
