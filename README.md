@@ -149,6 +149,8 @@ dsh plugin --profile <profile> add dsh-tjusai
           - { id: kimi-k3, name: Kimi-K3, contextWindow: 256000, input: [text, image] }
           - { id: Qwen3.8-27B, name: Qwen3.8-27B, contextWindow: 128000, input: [text, image] }
           - { id: MiniMax-M3, name: MiniMax-M3, contextWindow: 200000, input: [text, image] }
+          - { id: glm-5.4, name: GLM-5.4, contextWindow: 200000, input: [text, image] }
+          - { id: MiniMax-M4, name: MiniMax-M4, contextWindow: 200000, input: [text, image] }
       # ...保留你原有的其他 provider...
 ```
 
