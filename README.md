@@ -53,7 +53,7 @@ dsh plugin --profile <profile> add /path/to/dsh-tjusai
 ### B. 预构建 tgz（Release 附件，无需 npm）
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/sincos45/dsh-tjusai/releases/download/v1.0.4/dsh-tjusai-1.0.4.tgz
+dsh plugin --profile <profile> add https://github.com/sincos45/dsh-tjusai/releases/download/v1.0.5/dsh-tjusai-1.0.5.tgz
 ```
 
 ### C. 从 npm（发布后）

@@ -197,6 +197,8 @@ window.__ModuleLoader__.load({
         color: '#ffffff',
         fontSize: 12,
         cursor: 'pointer',
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
       },
       trigger: {
         display: 'inline-flex',
@@ -817,7 +819,7 @@ window.__ModuleLoader__.load({
                   : null,
                 h(
                   'div',
-                  { style: { display: 'flex', gap: 8, marginTop: 6 } },
+                  { style: { display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap', alignItems: 'center' } },
                   live && !live.checkedInToday
                     ? h(
                         'button',
@@ -847,8 +849,8 @@ window.__ModuleLoader__.load({
                   ),
                   h(
                     'span',
-                    { style: { marginLeft: 'auto', fontSize: 11, color: '#6b7280', alignSelf: 'center' } },
-                    '设置 → 天大算力 可改配置',
+                    { style: { marginLeft: 'auto', fontSize: 11, color: '#6b7280', alignSelf: 'center', whiteSpace: 'nowrap' } },
+                    '设置 → 天大算力',
                   ),
                 ),
               ),

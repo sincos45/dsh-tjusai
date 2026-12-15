@@ -300,6 +300,8 @@ export function apply(ctx, rawConfig) {
       live,
       error,
       lastRunAt: state.lastRunAt,
+      checkinError: state.lastError || null,
+      doneDate: state.doneDate || null,
     }
   }
 
@@ -337,11 +339,14 @@ export function apply(ctx, rawConfig) {
   }
 
   // ---- check-in trigger ------------------------------------------------
-  // `startup`: sign in once when the plugin starts (DSH boot / plugin reload),
-  //            skipping when today is already done. No clock, no polling.
-  // `daily`  : the previous clock behaviour, for sessions that stay open for days.
+  // `startup`: try as soon as the plugin is up. If that attempt fails (network
+  //            not ready, credentials not loaded yet) keep retrying with
+  //            backoff, and also catch a day roll-over while DSH stays open.
+  // `daily`  : same loop, but only once the local clock reaches `checkinAt`.
   ctx.effect(() => {
     let stopped = false
+    let failures = 0
+    let nextAttemptAt = 0
 
     const alreadyDoneToday = async () => {
       try {
@@ -352,49 +357,39 @@ export function apply(ctx, rawConfig) {
       }
     }
 
-    const runAuto = async () => {
+    const attempt = async () => {
       if (stopped) return
       if (config.autoCheckin === false) return
-      const account = await readAccount()
-      if (!account.email || !account.password) return
-      try {
-        if (await alreadyDoneToday()) {
-          state.doneDate = zoneNow(TIME_ZONE).date
-          return
-        }
-        const result = await performCheckin()
-        ctx.logger?.info?.('tjusai: auto check-in %s', result.already ? 'already done' : 'done')
-      } catch (error) {
-        state.lastError = errorText(error)
-        ctx.logger?.warn?.('tjusai: auto check-in failed: %s', state.lastError)
-      }
-    }
-
-    const runDaily = async () => {
-      if (stopped) return
-      if (config.autoCheckin === false) return
+      if (Date.now() < nextAttemptAt) return
       const account = await readAccount()
       if (!account.email || !account.password) return
       const now = zoneNow(TIME_ZONE)
       if (state.doneDate === now.date) return
-      if (now.minutes < parseClock(config.checkinAt, 8 * 60 + 30)) return
-      await runAuto()
+      if (!triggersAtStartup() && now.minutes < parseClock(config.checkinAt, 8 * 60 + 30)) return
+      try {
+        if (await alreadyDoneToday()) {
+          state.doneDate = zoneNow(TIME_ZONE).date
+          failures = 0
+          return
+        }
+        const result = await performCheckin()
+        failures = 0
+        ctx.logger?.info?.('tjusai: auto check-in %s', result.already ? 'already done' : 'done')
+      } catch (error) {
+        state.lastError = errorText(error)
+        failures += 1
+        const backoff = Math.min(30 * 60 * 1000, 60 * 1000 * 2 ** Math.min(failures - 1, 5))
+        nextAttemptAt = Date.now() + backoff
+        ctx.logger?.warn?.('tjusai: auto check-in failed (attempt %d): %s', failures, state.lastError)
+      }
     }
 
-    const timers = []
-    if (triggersAtStartup()) {
-      timers.push(setTimeout(() => { runAuto().catch(() => {}) }, 3000))
-    } else {
-      timers.push(setTimeout(() => { runDaily().catch(() => {}) }, 8000))
-      timers.push(setInterval(() => { runDaily().catch(() => {}) }, TICK_MS))
-    }
-
+    const kickoff = setTimeout(() => { attempt().catch(() => {}) }, triggersAtStartup() ? 3000 : 8000)
+    const timer = setInterval(() => { attempt().catch(() => {}) }, TICK_MS)
     return () => {
       stopped = true
-      for (const timer of timers) {
-        clearTimeout(timer)
-        clearInterval(timer)
-      }
+      clearTimeout(kickoff)
+      clearInterval(timer)
     }
   }, 'tjusai: check-in trigger')
 
